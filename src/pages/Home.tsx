@@ -1,5 +1,5 @@
 // src/pages/Home.tsx
-import React from "react";
+
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ShieldCheck, ShieldAlert, ArrowRight, TrendingUp } from "lucide-react";

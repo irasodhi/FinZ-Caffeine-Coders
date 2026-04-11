@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Database, CheckCircle, AlertTriangle, Key } from "lucide-react";
@@ -6,7 +6,7 @@ import { getChain, verifyChainIntegrity } from "../services/transactionService";
 
 const BlockchainView = () => {
   const chain = getChain();
-  const [audit, setAudit] = useState({ status: true, error: "" });
+  const [audit, setAudit] = useState<{ status: boolean; error?: string }>({ status: true, error: "" });
 
   useEffect(() => {
     setAudit(verifyChainIntegrity());

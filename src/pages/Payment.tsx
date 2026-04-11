@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Lock, CheckCircle2, Loader2, Send } from "lucide-react";
+import { ArrowLeft, Lock, CheckCircle2, Loader2, Send, ShieldAlert } from "lucide-react";
 import { addTransaction, getBalance } from "../services/transactionService";
 
 const Payment = () => {

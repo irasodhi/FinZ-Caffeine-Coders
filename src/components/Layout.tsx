@@ -1,87 +1,130 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, PieChart, Link as ChainIcon } from 'lucide-react';
+import { Home, PieChart, Target, Trophy, CreditCard } from 'lucide-react';
+import '../styles/dashboard.css';
+import { getFinanceScore } from '../services/transactionService';
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
-  const navItems = [
-    { path: '/', Icon: Home, label: 'Home' },
-    { path: '/expenses', Icon: PieChart, label: 'Analytics' },
-    { path: '/chain', Icon: ChainIcon, label: 'Ledger' },
-  ];
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
-  // We hide nav on payment page to focus on the task
-  const showNav = location.pathname !== '/pay';
+  // Determine active states
+  const isActive = (path: string) => location.pathname === path;
 
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', paddingBottom: showNav ? '100px' : '0' }}>
-      
-      {/* Route Transitions */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={location.pathname}
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -15 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          style={{ minHeight: '100%' }}
-        >
-          {children}
-        </motion.div>
-      </AnimatePresence>
+    <div className={`dashboard ${mounted ? 'mounted' : ''}`}>
+      {/* Background container globally applied */}
+      <div className="bg-container">
+        <div className="grid-overlay"></div>
+      </div>
 
-      {/* Modern Glassmorphic Bottom Navigation */}
-      {showNav && (
-        <div style={navWrapperStyle}>
-          <div className="glass-panel" style={navInnerStyle}>
-            {navItems.map((item) => {
-              const isActive = location.pathname === item.path;
-              return (
-                <Link key={item.path} to={item.path} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                  <item.Icon 
-                    size={26} 
-                    strokeWidth={isActive ? 2.5 : 2}
-                    color={isActive ? "var(--primary)" : "var(--text-muted)"} 
-                    style={{ transition: 'all 0.3s ease', transform: isActive ? 'scale(1.1)' : 'scale(1)' }}
-                  />
-                  {isActive && (
-                    <motion.div 
-                      layoutId="navIndicator" 
-                      style={{ marginTop: '6px', width: '6px', height: '6px', borderRadius: '50%', background: 'var(--primary)', boxShadow: 'var(--shadow-neon)' }} 
-                    />
-                  )}
-                </Link>
-              );
-            })}
+      {/* Persistent Left Sidebar */}
+      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
+        <div className="sidebar-inner">
+          <div className="sidebar-logo">
+            <div className="logo-icon">
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+                <rect width="26" height="26" rx="7" fill="#6c7bf7" />
+                <path d="M7 9h12M7 13h8M7 17h10" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </div>
+            <div className="logo-text">FINZ</div>
           </div>
+
+          <div className="profile-card">
+            <h3>Ambitious<br />Spender</h3>
+            <div className="score-container">
+              <svg viewBox="0 0 100 100" className="score-ring">
+                <circle cx="50" cy="50" r="44" className="score-bg" />
+                <circle cx="50" cy="50" r="44" className="score-progress" style={{ strokeDasharray: `${(getFinanceScore()/100) * 276.32}px 276.32px` }} />
+              </svg>
+              <div className="score-center">
+                <div className="score-value">{getFinanceScore()}</div>
+                <div className="score-label">/100</div>
+              </div>
+            </div>
+            <p className="score-text">Finance score</p>
+            <p className="score-change">Based on balance</p>
+          </div>
+
+          <nav className="sidebar-nav">
+            <div className="nav-group">
+              <p className="nav-group-label">OVERVIEW</p>
+              <ul>
+                <li className={`nav-item ${isActive('/') ? 'active' : ''}`} onClick={() => navigate('/')}>
+                  <span className="nav-dot"></span> <Home size={14} style={{ marginRight: '4px' }} /> Home
+                </li>
+                <li className={`nav-item ${isActive('/expenses') ? 'active' : ''}`} onClick={() => navigate('/expenses')}>
+                  <span className="nav-dot"></span> <PieChart size={14} style={{ marginRight: '4px' }} /> Analytics
+                </li>
+                <li className={`nav-item ${isActive('/goals') ? 'active' : ''}`} onClick={() => navigate('/goals')}>
+                  <span className="nav-dot"></span> <Target size={14} style={{ marginRight: '4px' }} /> Goals
+                </li>
+                <li className={`nav-item ${isActive('/achievements') ? 'active' : ''}`} onClick={() => navigate('/achievements')}>
+                  <span className="nav-dot"></span> <Trophy size={14} style={{ marginRight: '4px' }} /> Achievements
+                </li>
+              </ul>
+            </div>
+            <div className="nav-group">
+              <p className="nav-group-label">FINANCE</p>
+              <ul>
+                <li className={`nav-item ${isActive('/pay') ? 'active' : ''}`} onClick={() => navigate('/pay')}>
+                  <span className="nav-dot"></span> <CreditCard size={14} style={{ marginRight: '4px' }} /> Transfer <span className="nav-badge">Fast Pay</span>
+                </li>
+                <li className="nav-item">
+                  <span className="nav-dot"></span> Investing <span className="nav-badge green">+9%</span>
+                </li>
+              </ul>
+            </div>
+          </nav>
         </div>
-      )}
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="main-wrapper">
+        {/* Top navbar has been globally disabled per user request */}
+        
+        {/* Dynamic Route Content */}
+        <div className="scroll-container" style={{ position: 'relative' }}>
+          {location.pathname === '/' && (
+            <button 
+              className="sidebar-toggle" 
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              style={{ position: 'absolute', top: 12, left: 24, zIndex: 100, background: 'transparent', border: 'none', color: '#fff', cursor: 'pointer' }}
+            >
+              <svg width="24" height="24" viewBox="0 0 18 14" fill="none">
+                <path d="M1 1h16M1 7h12M1 13h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+              </svg>
+            </button>
+          )}
+          
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={location.pathname}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              style={{ minHeight: '100%', paddingTop: '12px' }}
+            >
+              {children}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
     </div>
   );
-};
-
-const navWrapperStyle: React.CSSProperties = {
-  position: "fixed", 
-  bottom: "20px", 
-  left: "50%", 
-  transform: "translateX(-50%)", 
-  zIndex: 1000,
-  width: "calc(100% - 48px)",
-  maxWidth: "400px"
-};
-
-const navInnerStyle: React.CSSProperties = {
-  padding: "16px 40px", 
-  borderRadius: "30px", 
-  display: "flex", 
-  justifyContent: "space-between",
-  alignItems: 'center'
 };
 
 export default Layout;
