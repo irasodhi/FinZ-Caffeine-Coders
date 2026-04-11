@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, PieChart, Target, Trophy, CreditCard } from 'lucide-react';
+import { Home, PieChart, Target, Trophy, CreditCard, MessageSquare } from 'lucide-react';
 import '../styles/dashboard.css';
 import { getFinanceScore } from '../services/transactionService';
 
@@ -73,6 +73,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 </li>
                 <li className={`nav-item ${isActive('/achievements') ? 'active' : ''}`} onClick={() => navigate('/achievements')}>
                   <span className="nav-dot"></span> <Trophy size={14} style={{ marginRight: '4px' }} /> Achievements
+                </li>
+              </ul>
+            </div>
+            <div className="nav-group">
+              <p className="nav-group-label">SMART ASSISTANT</p>
+              <ul>
+                <li className={`nav-item ${isActive('/chatbot') ? 'active' : ''}`} onClick={() => navigate('/chatbot')}>
+                  <span className="nav-dot"></span> <MessageSquare size={14} style={{ marginRight: '4px' }} /> AI Advisor <span className="nav-badge">New</span>
                 </li>
               </ul>
             </div>

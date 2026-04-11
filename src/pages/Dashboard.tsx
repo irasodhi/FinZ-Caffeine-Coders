@@ -40,225 +40,150 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <div className={`dashboard ${mounted ? 'mounted' : ''}`}>
-      {/* Background */}
-      <div className="bg-container">
-        <div className="grid-overlay"></div>
+    <>
+      {/* Title */}
+      <div className="title-section">
+        <div className="date-label">{new Date().toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase()}</div>
+        <h1 className="greeting">Good {getGreeting()}, <em>Arjun</em>.</h1>
+        <div className="meta-chips">
+          <span>Q{Math.ceil((new Date().getMonth() + 1) / 3)}</span>
+          <span>Week {getWeekOfYear()}</span>
+          <span>FY{new Date().getFullYear()}</span>
+        </div>
       </div>
 
-      {/* Sidebar */}
-      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-inner">
-          <div className="sidebar-logo">
-            <div className="logo-icon">
-              <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-                <rect width="26" height="26" rx="7" fill="#6c7bf7" />
-                <path d="M7 9h12M7 13h8M7 17h10" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="logo-text">FINZ</div>
+      {/* Alerts */}
+      <div className="alerts-container">
+        <div className="alert alert-insight">
+          <div className="alert-indicator insight"></div>
+          <div className="alert-body">
+            <p className="alert-title">AI TWIN INSIGHT</p>
+            <p className="alert-text">You&apos;ve spent <strong>₹{weeklyStats.total.toLocaleString()}</strong> this week. {weeklyStats.percent > 0 ? `Your food spending is ${weeklyStats.percent}% of your weekly total.` : "Start tracking to see patterns."}</p>
           </div>
-
-          <div className="profile-card">
-            <h3>Ambitious<br />Spender</h3>
-            <div className="score-container">
-              <svg viewBox="0 0 100 100" className="score-ring">
-                <circle cx="50" cy="50" r="44" className="score-bg" />
-                <circle cx="50" cy="50" r="44" className="score-progress" style={{ strokeDasharray: `${(getFinanceScore()/100) * 276.32}px 276.32px` }} />
-              </svg>
-              <div className="score-center">
-                <div className="score-value">{getFinanceScore()}</div>
-                <div className="score-label">/100</div>
-              </div>
-            </div>
-            <p className="score-text">Finance score</p>
-            <p className="score-change">Based on balance</p>
-          </div>
-
-          <nav className="sidebar-nav">
-            <div className="nav-group">
-              <p className="nav-group-label">OVERVIEW</p>
-              <ul>
-                <li className="nav-item active"><span className="nav-dot"></span> Home</li>
-                <li className="nav-item" onClick={() => navigate('/expenses')} style={{ cursor: 'pointer' }}><span className="nav-dot"></span> Analytics</li>
-                <li className="nav-item" onClick={() => navigate('/goals')} style={{ cursor: 'pointer' }}><span className="nav-dot"></span> Goals</li>
-                <li className="nav-item" onClick={() => navigate('/achievements')} style={{ cursor: 'pointer' }}><span className="nav-dot"></span> Achievements</li>
-              </ul>
-            </div>
-            <div className="nav-group">
-              <p className="nav-group-label">FINANCE</p>
-              <ul>
-                <li className="nav-item" onClick={() => navigate('/pay')} style={{ cursor: 'pointer' }}><span className="nav-dot"></span> Transfer <span className="nav-badge">Fast Pay</span></li>
-                <li className="nav-item"><span className="nav-dot"></span> Investing <span className="nav-badge green">+9%</span></li>
-                <li className="nav-item"><span className="nav-dot"></span> Budget</li>
-              </ul>
-            </div>
-            <div className="nav-group">
-              <p className="nav-group-label">AI TOOLS</p>
-              <ul>
-                <li className="nav-item"><span className="nav-dot"></span> AI Twin</li>
-                <li className="nav-item"><span className="nav-dot"></span> Predictions</li>
-                <li className="nav-item"><span className="nav-dot"></span> Nudges</li>
-              </ul>
-            </div>
-          </nav>
         </div>
-      </aside>
-
-      {/* Main Content */}
-      <div className="main-wrapper">
-        <button className="sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)} style={{ position: 'absolute', top: 12, left: 24, zIndex: 100, background: 'transparent', border: 'none', color: '#fff', cursor: 'pointer' }}>
-          <svg width="24" height="24" viewBox="0 0 18 14" fill="none">
-            <path d="M1 1h16M1 7h12M1 13h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
-        </button>
-
-        <div className="scroll-container">
-          {/* Title */}
-          <div className="title-section">
-            <div className="date-label">{new Date().toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase()}</div>
-            <h1 className="greeting">Good {getGreeting()}, <em>Arjun</em>.</h1>
-            <div className="meta-chips">
-              <span>Q{Math.ceil((new Date().getMonth() + 1) / 3)}</span>
-              <span>Week {getWeekOfYear()}</span>
-              <span>FY{new Date().getFullYear()}</span>
+        <div className="alert alert-warning">
+          <div className="alert-indicator warning"></div>
+          <div className="alert-body">
+            <div>
+              <p className="alert-title warning-title">Cash flow alert — 9 days ahead</p>
+              <p className="alert-text">ML model predicts your balance may drop below ₹2,000 by April 17 based on recurring patterns.</p>
             </div>
+            <button className="alert-btn">View plan <span>→</span></button>
           </div>
+        </div>
+      </div>
 
-          {/* Alerts */}
-          <div className="alerts-container">
-            <div className="alert alert-insight">
-              <div className="alert-indicator insight"></div>
-              <div className="alert-body">
-                <p className="alert-title">AI TWIN INSIGHT</p>
-                <p className="alert-text">You&apos;ve spent <strong>₹{weeklyStats.total.toLocaleString()}</strong> this week. {weeklyStats.percent > 0 ? `Your food spending is ${weeklyStats.percent}% of your weekly total.` : "Start tracking to see patterns."}</p>
-              </div>
-            </div>
-            <div className="alert alert-warning">
-              <div className="alert-indicator warning"></div>
-              <div className="alert-body">
+      {/* KPI Cards */}
+      <div className="kpi-row">
+        <KpiCard title="TOTAL BALANCE" value={`₹${balance.toLocaleString()}`} stat="+6.2% this month" isPositive={true} sparkData={[15, 20, 18, 25, 30, 28, 35]} color="#34c77b" delay={0} />
+        <KpiCard title="WEEKLY SPEND" value={`₹${weeklyStats.total.toLocaleString()}`} stat={`${weeklyStats.count} transactions`} isPositive={false} sparkData={dailySpending.daily} color="#f0564a" delay={1} />
+        <KpiCard title="INVESTED" value="₹9,800" stat="+9.1% returns" isPositive={true} sparkData={[20, 18, 22, 25, 28, 32, 35]} color="#34c77b" delay={2} />
+        <KpiCard title="LENT OUT" value="₹3,200" stat="2 pending" isPositive={false} sparkData={[10, 12, 11, 13, 12, 11, 10]} color="#e5a63b" delay={3} />
+      </div>
+
+      {/* Balance + Pie side by side */}
+      <div className="large-grid">
+        <div className="dash-card dash-card-large" style={{ gridColumn: 'span 1' }}>
+          <div className="card-header">
+            <h3>BALANCE ANALYSIS &amp; AI FORECAST</h3>
+            <span className="ml-badge">
+              <span className="pulse-dot"></span>
+              Live AI
+            </span>
+          </div>
+          <div className="card-content">
+            <BalanceGauge totalBalance={80000} spent={80000 - balance} />
+          </div>
+        </div>
+
+        <div className="dash-card dash-card-large">
+          <div className="card-header">
+            <h3>SPENDING BREAKDOWN</h3>
+            <span className="month-tag">{new Date().toLocaleString('default', { month: 'long' })}</span>
+          </div>
+          <div className="card-content vibe-content">
+            <Pie3DChart initialData={categoryData} />
+          </div>
+        </div>
+      </div>
+
+      {/* 6-Month Spending Trend */}
+      <div className="dash-card" style={{ marginBottom: '14px' }}>
+        <div className="card-header">
+          <h3>6-MONTH SPENDING TREND</h3>
+          <span className="ml-badge">
+            <span className="pulse-dot"></span>
+            AI Predictions
+          </span>
+        </div>
+        <div className="card-content">
+          <SpendingTrendChart data={monthlyTrend} />
+        </div>
+      </div>
+
+      {/* Bottom Grid */}
+      <div className="bottom-grid">
+        <div className="dash-card">
+          <div className="card-header">
+            <h3>DAILY SPEND TREND</h3>
+            <span className="ml-badge">This Week</span>
+          </div>
+          <div className="card-content">
+            <BarChart data={dailySpending.daily} labels={dailySpending.labels} />
+          </div>
+        </div>
+
+        <div className="dash-card">
+          <div className="card-header">
+            <h3>PEER LENDING</h3>
+          </div>
+          <div className="card-content">
+            <div className="item-row">
+              <div className="peer-info">
+                <div className="peer-avatar">R</div>
                 <div>
-                  <p className="alert-title warning-title">Cash flow alert — 9 days ahead</p>
-                  <p className="alert-text">ML model predicts your balance may drop below ₹2,000 by April 17 based on recurring patterns.</p>
+                  <span className="peer-name">Rishi</span>
+                  <span className="peer-date">Due Apr 15</span>
                 </div>
-                <button className="alert-btn">View plan <span>→</span></button>
               </div>
+              <span className="peer-amount">₹12.5k</span>
+            </div>
+            <div className="item-row">
+              <div className="peer-info">
+                <div className="peer-avatar" style={{ background: 'rgba(139, 124, 246, 0.1)', color: '#8b7cf6' }}>S</div>
+                <div>
+                  <span className="peer-name">Shreya</span>
+                  <span className="peer-date">Due Apr 22</span>
+                </div>
+              </div>
+              <span className="peer-amount">₹8.2k</span>
             </div>
           </div>
+        </div>
 
-          {/* KPI Cards */}
-          <div className="kpi-row">
-            <KpiCard title="TOTAL BALANCE" value={`₹${balance.toLocaleString()}`} stat="+6.2% this month" isPositive={true} sparkData={[15, 20, 18, 25, 30, 28, 35]} color="#34c77b" delay={0} />
-            <KpiCard title="WEEKLY SPEND" value={`₹${weeklyStats.total.toLocaleString()}`} stat={`${weeklyStats.count} transactions`} isPositive={false} sparkData={dailySpending.daily} color="#f0564a" delay={1} />
-            <KpiCard title="INVESTED" value="₹9,800" stat="+9.1% returns" isPositive={true} sparkData={[20, 18, 22, 25, 28, 32, 35]} color="#34c77b" delay={2} />
-            <KpiCard title="LENT OUT" value="₹3,200" stat="2 pending" isPositive={false} sparkData={[10, 12, 11, 13, 12, 11, 10]} color="#e5a63b" delay={3} />
+        <div className="dash-card">
+          <div className="card-header">
+            <h3>ACTIVE COVERS</h3>
           </div>
-
-          {/* Balance + Pie side by side */}
-          <div className="large-grid">
-            <div className="dash-card dash-card-large" style={{ gridColumn: 'span 1' }}>
-              <div className="card-header">
-                <h3>BALANCE ANALYSIS &amp; AI FORECAST</h3>
-                <span className="ml-badge">
-                  <span className="pulse-dot"></span>
-                  Live AI
-                </span>
+          <div className="card-content">
+            <div className="item-row">
+              <div className="cover-info">
+                <div className="cover-icon health">+</div>
+                <span>Health Cover</span>
               </div>
-              <div className="card-content">
-                <BalanceGauge totalBalance={80000} spent={80000 - balance} />
-              </div>
+              <span className="status-badge">Active</span>
             </div>
-
-            <div className="dash-card dash-card-large">
-              <div className="card-header">
-                <h3>SPENDING BREAKDOWN</h3>
-                <span className="month-tag">{new Date().toLocaleString('default', { month: 'long' })}</span>
+            <div className="item-row">
+              <div className="cover-info">
+                <div className="cover-icon auto">⊙</div>
+                <span>Auto Insurance</span>
               </div>
-              <div className="card-content vibe-content">
-                <Pie3DChart initialData={categoryData} />
-              </div>
-            </div>
-          </div>
-
-          {/* 6-Month Spending Trend */}
-          <div className="dash-card" style={{ marginBottom: '14px' }}>
-            <div className="card-header">
-              <h3>6-MONTH SPENDING TREND</h3>
-              <span className="ml-badge">
-                <span className="pulse-dot"></span>
-                AI Predictions
-              </span>
-            </div>
-            <div className="card-content">
-              <SpendingTrendChart data={monthlyTrend} />
-            </div>
-          </div>
-
-          {/* Bottom Grid */}
-          <div className="bottom-grid">
-            <div className="dash-card">
-              <div className="card-header">
-                <h3>DAILY SPEND TREND</h3>
-                <span className="ml-badge">This Week</span>
-              </div>
-              <div className="card-content">
-                <BarChart data={dailySpending.daily} labels={dailySpending.labels} />
-              </div>
-            </div>
-
-            <div className="dash-card">
-              <div className="card-header">
-                <h3>PEER LENDING</h3>
-              </div>
-              <div className="card-content">
-                <div className="item-row">
-                  <div className="peer-info">
-                    <div className="peer-avatar">R</div>
-                    <div>
-                      <span className="peer-name">Rishi</span>
-                      <span className="peer-date">Due Apr 15</span>
-                    </div>
-                  </div>
-                  <span className="peer-amount">₹12.5k</span>
-                </div>
-                <div className="item-row">
-                  <div className="peer-info">
-                    <div className="peer-avatar" style={{ background: 'rgba(139, 124, 246, 0.1)', color: '#8b7cf6' }}>S</div>
-                    <div>
-                      <span className="peer-name">Shreya</span>
-                      <span className="peer-date">Due Apr 22</span>
-                    </div>
-                  </div>
-                  <span className="peer-amount">₹8.2k</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="dash-card">
-              <div className="card-header">
-                <h3>ACTIVE COVERS</h3>
-              </div>
-              <div className="card-content">
-                <div className="item-row">
-                  <div className="cover-info">
-                    <div className="cover-icon health">+</div>
-                    <span>Health Cover</span>
-                  </div>
-                  <span className="status-badge">Active</span>
-                </div>
-                <div className="item-row">
-                  <div className="cover-info">
-                    <div className="cover-icon auto">⊙</div>
-                    <span>Auto Insurance</span>
-                  </div>
-                  <span className="status-badge">Active</span>
-                </div>
-              </div>
+              <span className="status-badge">Active</span>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 

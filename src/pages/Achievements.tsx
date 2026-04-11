@@ -154,191 +154,130 @@ export default function AchievementsPage() {
   ];
 
   return (
-    <div className={`dashboard ${mounted ? 'mounted' : ''}`}>
-      <div className="bg-container"><div className="grid-overlay" /></div>
+    <>
+      {/* Title */}
+      <div className="title-section" style={{ opacity: 1, transform: 'none' }}>
+        <div className="date-label">YOUR FINANCIAL JOURNEY</div>
+        <h1 className="greeting">Achievements &amp; <em>Identity</em></h1>
+      </div>
 
-      {/* Sidebar */}
-      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
-        <div className="sidebar-inner">
-          <div className="sidebar-logo">
-            <div className="logo-icon">
-              <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-                <rect width="26" height="26" rx="7" fill="#6c7bf7" />
-                <path d="M7 9h12M7 13h8M7 17h10" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="logo-text">FINZ</div>
-          </div>
-          <div className="profile-card">
-            <h3>Ambitious<br />Spender</h3>
-            <div className="score-container">
-              <svg viewBox="0 0 100 100" className="score-ring">
-                <circle cx="50" cy="50" r="44" className="score-bg" />
-                <circle cx="50" cy="50" r="44" className="score-progress" style={{ strokeDasharray: `${(getFinanceScore()/100) * 276.32}px 276.32px` }} />
-              </svg>
-              <div className="score-center">
-                <div className="score-value">{getFinanceScore()}</div>
-                <div className="score-label">/100</div>
-              </div>
-            </div>
-            <p className="score-text">Finance score</p>
-            <p className="score-change">Based on balance</p>
-          </div>
-          <nav className="sidebar-nav">
-            <div className="nav-group">
-              <p className="nav-group-label">OVERVIEW</p>
-              <ul>
-                <li className="nav-item" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}><span className="nav-dot" /> Home</li>
-                <li className="nav-item" onClick={() => navigate('/expenses')} style={{ cursor: 'pointer' }}><span className="nav-dot" /> Analytics</li>
-                <li className="nav-item" onClick={() => navigate('/goals')} style={{ cursor: 'pointer' }}><span className="nav-dot" /> Goals</li>
-                <li className="nav-item active"><span className="nav-dot" /> Achievements</li>
-              </ul>
-            </div>
-            <div className="nav-group">
-              <p className="nav-group-label">FINANCE</p>
-              <ul>
-                <li className="nav-item" onClick={() => navigate('/pay')} style={{ cursor: 'pointer' }}><span className="nav-dot" /> Transfer</li>
-              </ul>
-            </div>
-          </nav>
+      {/* ─── Stats KPI Row ─── */}
+      <div className="ach-stats-row">
+        <div className="ach-stat-card">
+          <span className="ach-stat-label">UNLOCKED</span>
+          <span className="ach-stat-value">{unlockedCount}/{totalCount}</span>
+          <span className="ach-stat-sub positive">{Math.round((unlockedCount/totalCount)*100)}% complete</span>
         </div>
-      </aside>
-
-      {/* Main Content */}
-      <div className="main-wrapper">
-        <button className="sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)} style={{ position: 'absolute', top: 12, left: 24, zIndex: 100, background: 'transparent', border: 'none', color: '#fff', cursor: 'pointer' }}>
-          <svg width="24" height="24" viewBox="0 0 18 14" fill="none">
-            <path d="M1 1h16M1 7h12M1 13h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-          </svg>
-        </button>
-
-        <div className="scroll-container">
-          {/* Title */}
-          <div className="title-section" style={{ opacity: 1, transform: 'none' }}>
-            <div className="date-label">YOUR FINANCIAL JOURNEY</div>
-            <h1 className="greeting">Achievements &amp; <em>Identity</em></h1>
-          </div>
-
-          {/* ─── Stats KPI Row ─── */}
-          <div className="ach-stats-row">
-            <div className="ach-stat-card">
-              <span className="ach-stat-label">UNLOCKED</span>
-              <span className="ach-stat-value">{unlockedCount}/{totalCount}</span>
-              <span className="ach-stat-sub positive">{Math.round((unlockedCount/totalCount)*100)}% complete</span>
-            </div>
-            <div className="ach-stat-card">
-              <span className="ach-stat-label">CURRENT RANK</span>
-              <span className="ach-stat-value">{data.rank}</span>
-              <span className="ach-stat-sub accent">{data.rankProgress}% → {data.nextRank}</span>
-            </div>
-            <div className="ach-stat-card">
-              <span className="ach-stat-label">SAVING SCORE</span>
-              <span className="ach-stat-value">{data.scoreCard.savingDiscipline}</span>
-              <span className="ach-stat-sub positive">+12% this month</span>
-            </div>
-            <div className="ach-stat-card">
-              <span className="ach-stat-label">INVEST SCORE</span>
-              <span className="ach-stat-value">{data.scoreCard.investingSavvy}</span>
-              <span className="ach-stat-sub positive">Top 11%</span>
-            </div>
-          </div>
-
-          {/* ─── AI Identity Profile ─── */}
-          <div className="ach-profile">
-            <div className="ach-profile-main">
-              <div className="ach-profile-status">
-                <span className="dot" /> AI Identity Active
-              </div>
-              <h2 className="ach-profile-title">{data.aiSummaryTitle}</h2>
-              <p className="ach-profile-desc">{data.aiDescription}</p>
-              <div className="ach-profile-insight">
-                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-                </svg>
-                {data.monthlyInsight}
-              </div>
-              <div className="ach-profile-tags">
-                {data.tags.map(t => <span key={t} className="ach-tag">{t}</span>)}
-              </div>
-            </div>
-            <div className="ach-rank-card">
-              <span className="ach-rank-label">Current Tier</span>
-              <div className="ach-rank-ring-wrap">
-                <svg viewBox="0 0 100 100" className="ach-rank-ring">
-                  <circle cx="50" cy="50" r="40" className="track" />
-                  <circle cx="50" cy="50" r="40" className="progress"
-                    strokeDasharray={`${(data.rankProgress / 100) * 251.2} 251.2`}
-                  />
-                </svg>
-                <div className="ach-rank-center">
-                  <span className="ach-rank-percent">{data.rankProgress}%</span>
-                </div>
-              </div>
-              <span className="ach-rank-name">{data.rank}</span>
-              <span className="ach-rank-next">Next: {data.nextRank}</span>
-            </div>
-          </div>
-
-          {/* ─── Behavioral Scores ─── */}
-          <div className="ach-scores-row">
-            {[
-              { label: 'Saving', value: data.scoreCard.savingDiscipline, color: scoreColors.savingDiscipline },
-              { label: 'Investing', value: data.scoreCard.investingSavvy, color: scoreColors.investingSavvy },
-              { label: 'Spending', value: data.scoreCard.spendControl, color: scoreColors.spendControl },
-              { label: 'Consistency', value: data.scoreCard.consistency, color: scoreColors.consistency },
-            ].map(s => (
-              <div key={s.label} className="ach-score-card">
-                <div className="ach-score-ring-wrap">
-                  <ScoreRing value={s.value} color={s.color} />
-                  <span className="ach-score-center">{s.value}</span>
-                </div>
-                <span className="ach-score-label">{s.label}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* ─── Recently Unlocked ─── */}
-          <div className="ach-gallery-header">
-            <span className="ach-gallery-title">RECENTLY UNLOCKED</span>
-          </div>
-          <div className="ach-recent-strip">
-            {recentlyUnlocked.map(b => (
-              <div key={b.id} className="ach-recent-item">
-                <span className="ach-recent-icon">{b.icon}</span>
-                <div>
-                  <div className="ach-recent-name">{b.title}</div>
-                  <div className="ach-recent-date">
-                    {b.unlockedDate && new Date(b.unlockedDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* ─── Gallery Header + Filters ─── */}
-          <div className="ach-gallery-header" style={{ marginTop: 28 }}>
-            <div>
-              <div className="ach-gallery-title">ACHIEVEMENT GALLERY</div>
-              <div className="ach-gallery-count">{unlockedCount} <span>of {totalCount} unlocked</span></div>
-            </div>
-          </div>
-          <div className="ach-filters">
-            {filters.map(f => (
-              <button key={f.key} className={`ach-filter-btn ${filter === f.key ? 'active' : ''}`} onClick={() => setFilter(f.key)}>
-                {f.label}
-              </button>
-            ))}
-          </div>
-
-          {/* ─── Card Grid ─── */}
-          <div className="ach-grid">
-            {filtered.map(badge => (
-              <AchievementCard key={badge.id} badge={badge} />
-            ))}
-          </div>
-
+        <div className="ach-stat-card">
+          <span className="ach-stat-label">CURRENT RANK</span>
+          <span className="ach-stat-value">{data.rank}</span>
+          <span className="ach-stat-sub accent">{data.rankProgress}% → {data.nextRank}</span>
+        </div>
+        <div className="ach-stat-card">
+          <span className="ach-stat-label">SAVING SCORE</span>
+          <span className="ach-stat-value">{data.scoreCard.savingDiscipline}</span>
+          <span className="ach-stat-sub positive">+12% this month</span>
+        </div>
+        <div className="ach-stat-card">
+          <span className="ach-stat-label">INVEST SCORE</span>
+          <span className="ach-stat-value">{data.scoreCard.investingSavvy}</span>
+          <span className="ach-stat-sub positive">Top 11%</span>
         </div>
       </div>
-    </div>
+
+      {/* ─── AI Identity Profile ─── */}
+      <div className="ach-profile">
+        <div className="ach-profile-main">
+          <div className="ach-profile-status">
+            <span className="dot" /> AI Identity Active
+          </div>
+          <h2 className="ach-profile-title">{data.aiSummaryTitle}</h2>
+          <p className="ach-profile-desc">{data.aiDescription}</p>
+          <div className="ach-profile-insight">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+            </svg>
+            {data.monthlyInsight}
+          </div>
+          <div className="ach-profile-tags">
+            {data.tags.map(t => <span key={t} className="ach-tag">{t}</span>)}
+          </div>
+        </div>
+        <div className="ach-rank-card">
+          <span className="ach-rank-label">Current Tier</span>
+          <div className="ach-rank-ring-wrap">
+            <svg viewBox="0 0 100 100" className="ach-rank-ring">
+              <circle cx="50" cy="50" r="40" className="track" />
+              <circle cx="50" cy="50" r="40" className="progress"
+                strokeDasharray={`${(data.rankProgress / 100) * 251.2} 251.2`}
+              />
+            </svg>
+            <div className="ach-rank-center">
+              <span className="ach-rank-percent">{data.rankProgress}%</span>
+            </div>
+          </div>
+          <span className="ach-rank-name">{data.rank}</span>
+          <span className="ach-rank-next">Next: {data.nextRank}</span>
+        </div>
+      </div>
+
+      {/* ─── Behavioral Scores ─── */}
+      <div className="ach-scores-row">
+        {[
+          { label: 'Saving', value: data.scoreCard.savingDiscipline, color: scoreColors.savingDiscipline },
+          { label: 'Investing', value: data.scoreCard.investingSavvy, color: scoreColors.investingSavvy },
+          { label: 'Spending', value: data.scoreCard.spendControl, color: scoreColors.spendControl },
+          { label: 'Consistency', value: data.scoreCard.consistency, color: scoreColors.consistency },
+        ].map(s => (
+          <div key={s.label} className="ach-score-card">
+            <div className="ach-score-ring-wrap">
+              <ScoreRing value={s.value} color={s.color} />
+              <span className="ach-score-center">{s.value}</span>
+            </div>
+            <span className="ach-score-label">{s.label}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* ─── Recently Unlocked ─── */}
+      <div className="ach-gallery-header">
+        <span className="ach-gallery-title">RECENTLY UNLOCKED</span>
+      </div>
+      <div className="ach-recent-strip">
+        {recentlyUnlocked.map(b => (
+          <div key={b.id} className="ach-recent-item">
+            <span className="ach-recent-icon">{b.icon}</span>
+            <div>
+              <div className="ach-recent-name">{b.title}</div>
+              <div className="ach-recent-date">
+                {b.unlockedDate && new Date(b.unlockedDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* ─── Gallery Header + Filters ─── */}
+      <div className="ach-gallery-header" style={{ marginTop: 28 }}>
+        <div>
+          <div className="ach-gallery-title">ACHIEVEMENT GALLERY</div>
+          <div className="ach-gallery-count">{unlockedCount} <span>of {totalCount} unlocked</span></div>
+        </div>
+      </div>
+      <div className="ach-filters">
+        {filters.map(f => (
+          <button key={f.key} className={`ach-filter-btn ${filter === f.key ? 'active' : ''}`} onClick={() => setFilter(f.key)}>
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      {/* ─── Card Grid ─── */}
+      <div className="ach-grid">
+        {filtered.map(badge => (
+          <AchievementCard key={badge.id} badge={badge} />
+        ))}
+      </div>
+    </>
   );
 }
