@@ -292,7 +292,17 @@ export default function Chatbot(): React.ReactNode {
       });
       const data = await res.json();
 
-      setMessages((prev) => [...prev, { role: "assistant", content: JSON.stringify(data) }]);
+      // Normalize backend snake_case to frontend CamelCase
+      const normalizedResponse = {
+        summary: data.summary,
+        financialAnalysis: data.financial_analysis || data.financialAnalysis,
+        monthlyPlan: data.monthly_plan || data.monthlyPlan,
+        riskLevel: data.risk_assessment?.level || data.riskLevel,
+        actionSteps: data.action_steps || data.actionSteps,
+        proTip: data.pro_tip || data.proTip,
+      };
+
+      setMessages((prev) => [...prev, { role: "assistant", content: JSON.stringify(normalizedResponse) }]);
     } catch {
       const errorResponse: AIResponse = {
         summary: "I'm unable to connect to the server right now. Please check if the backend is running at http://127.0.0.1:8000",
