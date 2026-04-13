@@ -74,25 +74,30 @@ const detectCategory = (receiver: string) => {
   return "Personal 💸"; // Default for peer-to-peer UPI transfers
 };
 
-export const addTransaction = (amount: number, receiver: string) => {
+export const addTransaction = (amount: number, receiver: string, manualCategory?: string, customDate?: string) => {
   const currentBalance = getBalance();
   if (amount > currentBalance) throw new Error("Paise khatam! Insufficient Balance.");
 
   const prevHash = chain.length > 0 ? chain[chain.length - 1].hash : "0000_GENESIS";
-  const category = detectCategory(receiver);
-  const timestamp = new Date().toISOString();
+  const category = manualCategory || detectCategory(receiver);
+  const timestamp = customDate ? new Date(customDate).toISOString() : new Date().toISOString();
   
-  // Secure Blockchain Hashing
+  // Secure Blockchain Hashing (Keeping the original structure for simplicity)
   const rawData = `${prevHash}${timestamp}${amount}${receiver}`;
   const hash = CryptoJS.SHA256(rawData).toString();
 
   const newBlock: Transaction = { amount, receiver, category, timestamp, prevHash, hash };
   
   chain.push(newBlock);
+  
+  // Sort chain by timestamp to maintain chronological order in the ledger
+  chain.sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+  
   localStorage.setItem("blockchain", JSON.stringify(chain));
   
   return newBlock;
 };
+
 
 export const getCategoryDistribution = () => {
   const distribution: Record<string, number> = {};

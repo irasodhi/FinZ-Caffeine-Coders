@@ -1,3 +1,67 @@
+/* Background Grid System for New UI */
+.blueprint-bg {
+  background-color: #0d1117;
+  background-image: 
+    linear-gradient(rgba(108, 123, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108, 123, 247, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  color: #fff;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.blueprint-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 0%, #0d1117 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+
+.section-divider span {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #484f58;
+  white-space: nowrap;
+}
+
+.section-divider .line {
+  height: 1px;
+  flex: 1;
+  background: rgba(48, 54, 61, 0.5);
+}
+
+.industrial-input {
+  background-color: #0d1117 !important;
+  border: 1px solid #30363d !important;
+  color: #c9d1d9 !important;
+  border-radius: 6px !important;
+}
+
+.industrial-input:focus {
+  border-color: #58a6ff !important;
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1) !important;
+}
+
+.signup-card {
+  background: #11141b;
+  border: 1px solid #30363d;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  border-radius: 1.5rem;
+}
+
 /* ═══════════════════════════════════════════════════
    FINZ DASHBOARD — Clean Professional Design
    CSS Variables for standalone dashboard layout

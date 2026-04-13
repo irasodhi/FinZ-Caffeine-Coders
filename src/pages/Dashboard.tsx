@@ -11,6 +11,8 @@ export default function Dashboard() {
   const [categoryData, setCategoryData] = useState<{label: string, value: number, color: string}[]>([]);
   const [dailySpending, setDailySpending] = useState<{daily: number[], labels: string[]}>({ daily: [], labels: [] });
   const [monthlyTrend, setMonthlyTrend] = useState<any[]>([]);
+  const [userName, setUserName] = useState('User');
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   
   const navigate = useNavigate();
 
@@ -18,14 +20,24 @@ export default function Dashboard() {
     setMounted(true);
     setBalance(getBalance());
     setWeeklyStats(getWeeklyStats());
+
+    // Get user from localStorage
+    const savedUser = localStorage.getItem('finz_user');
+    if (savedUser) {
+      try {
+        const user = JSON.parse(savedUser);
+        if (user.fullName) {
+          setUserName(user.fullName); // Use the full name exactly as written
+          setIsLoggedIn(true);
+        }
+      } catch (e) {
+        console.error("Failed to parse user data", e);
+      }
+    }
     
     // Category mapping for colors
     const catColors: Record<string, string> = {
-      'Food 🍔': '#f0564a',
-      'Travel 🚕': '#34c77b',
-      'Shopping 🛍️': '#e5a63b',
-      'Personal 💸': '#8b7cf6',
-      'Other': '#5b93e8'
+// ... existing code mappings ...
     };
     
     const dist = getCategoryDistribution();
@@ -39,12 +51,48 @@ export default function Dashboard() {
     setMonthlyTrend(getMonthlyTrend());
   }, []);
 
+  const handleLogout = () => {
+    localStorage.removeItem('finz_user');
+    setIsLoggedIn(false);
+    // Dispatch custom event to update App.tsx state immediately
+    window.dispatchEvent(new Event('auth-change'));
+    navigate('/');
+  };
+
   return (
     <>
-      {/* Title */}
-      <div className="title-section">
+      {/* Title & Auth Options */}
+      <div className="title-section" style={{ position: 'relative' }}>
+        <div style={{ position: 'absolute', top: 0, right: 0, display: 'flex', gap: '12px' }}>
+          {!isLoggedIn ? (
+            <>
+              <button 
+                onClick={() => navigate('/login')}
+                className="alert-btn" 
+                style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
+              >
+                Log In
+              </button>
+              <button 
+                onClick={() => navigate('/signup')}
+                className="alert-btn" 
+                style={{ background: 'linear-gradient(135deg, #6366f1, #a855f7)', border: 'none', color: '#fff', fontWeight: '600' }}
+              >
+                Sign Up
+              </button>
+            </>
+          ) : (
+            <button 
+              onClick={handleLogout}
+              className="alert-btn" 
+              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#ff4d4d' }}
+            >
+              Log Out
+            </button>
+          )}
+        </div>
         <div className="date-label">{new Date().toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase()}</div>
-        <h1 className="greeting">Good {getGreeting()}, <em>Arjun</em>.</h1>
+        <h1 className="greeting">Good {getGreeting()}, <em>{userName}</em>.</h1>
         <div className="meta-chips">
           <span>Q{Math.ceil((new Date().getMonth() + 1) / 3)}</span>
           <span>Week {getWeekOfYear()}</span>

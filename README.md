@@ -1,73 +1,114 @@
-# React + TypeScript + Vite
+# FinZ - Unified AI Financial Hub 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+FinZ is a premium, state-of-the-art personal finance management platform designed for the modern investor. It seamlessly bridges the gap between **Traditional Finance (Fiat/Stocks/Mutual Funds)** and **Web3 (Blockchain/Crypto)**, providing a single source of truth for your entire net worth.
 
-Currently, two official plugins are available:
+![Project Preview](https://github.com/irasodhi/FinZ-Caffeine-Coders/blob/main/public/preview.png?raw=true) *(Note: Add your dashboard screenshot to public/preview.png)*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🌟 Key Features
 
-## React Compiler
+### 1. AI Morning Brief
+Transform hours of manual market research into a **20-second actionable brief**. Our AI synthesizes live portfolio data, global news sentiment, and historical context to deliver high-conviction investment verdicts tailored specifically to your holdings.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 2. Unified Command Center
+A premium **glassmorphic interface** that consolidates:
+- **Traditional**: Bank Balances, Stocks, and Mutual Funds.
+- **Web3**: Real-time MetaMask wallet tracking (ETH/ERC-20).
+- **Eliminate Fragmentation**: No more manual XLSX exports or switching between 5 different apps.
 
-## Expanding the ESLint configuration
+### 3. ML Analytics Engine
+- **Anomaly Detection**: Real-time alerts for unusual spending patterns.
+- **Spending Forecasts**: Predicts future balances based on historical trends.
+- **Risk Scoring**: Automated portfolio risk assessment using Machine Learning.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 4. AI Wealth Advisor
+A goal-centric chatbot assistant. Tell it your life goals (e.g., "Save for a house in 5 years"), and it provides tailored investment strategies based on your **actual** financial data.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🛠️ Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Frontend
+- **Framework**: React 19 (Vite)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS, Material UI (MUI), Radix UI
+- **Animations**: Framer Motion
+- **Charts**: Recharts
+- **Blockchain**: Ethers.js
+
+### Backend
+- **Framework**: Django 6 (Python)
+- **API**: Django REST Framework (DRF)
+- **Database**: SQLite3
+- **CORS**: django-cors-headers
+
+### AI & Data
+- **LLM**: Google Gemini (Direct integration)
+- **Inference**: GROQ API
+- **Market Data**: Alpha Vantage
+- **News Logic**: Global News Sentiment Analysis
+
+---
+
+## 🚀 Setup Instructions
+
+### Prerequisites
+- Node.js (v18+)
+- Python (3.11+)
+- Git
+
+### 1. Repository Setup
+```bash
+git clone https://github.com/irasodhi/FinZ-Caffeine-Coders.git
+cd FinZ-Caffeine-Coders
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Frontend Installation
+```bash
+# Navigate to root
+npm install
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# Setup Environment Variables
+# Copy .env.example to .env and add your API keys
+cp .env.example .env
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Run Development Server
+npm run dev
 ```
+
+### 3. Backend Installation
+```bash
+cd project/backend
+
+# Install Dependencies
+pip install django djangorestframework django-cors-headers google-generative-ai
+
+# Setup Environment Variables
+# Copy .env.example to .env and add your API keys
+cp .env.example .env
+
+# Run Migrations & Server
+python manage.py migrate
+python manage.py runserver
+```
+
+---
+
+## 📡 API & External Services
+
+| Service | Purpose |
+| :--- | :--- |
+| **Google Gemini** | AI Chatbot, Portfolio Analysis, Morning Brief generation. |
+| **Alpha Vantage** | Real-time Stock and Mutual Fund pricing. |
+| **News API** | Gathering global financial news for AI synthesis. |
+| **GROQ** | Ultra-fast LLM inference for real-time advisor responses. |
+| **MetaMask** | Web3 wallet connection and ETH balance tracking. |
+
+---
+
+## 🔒 Security
+FinZ uses professional-grade security practices. **Environment variables (.env)** are strictly excluded from version control to protect your API keys. Refer to `.env.example` for the required configuration.
+
+---
+
+### Developed for FinZ-Caffeine-Coders Hackathon 🏆
+*Empowering individuals with intelligence over data.*

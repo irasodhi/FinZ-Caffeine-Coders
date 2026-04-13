@@ -63,7 +63,7 @@ const Home = () => {
         style={{ marginTop: "48px" }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "20px" }}>
-          <h3 style={{ margin: 0, fontSize: "20px", fontWeight: "700" }}>Analytics</h3>
+          <h3 style={{ margin: 0, fontSize: "20px", fontWeight: "700" }}>Expense Tracking</h3>
           <span style={{ color: "var(--text-muted)", fontSize: "14px", fontWeight: "500" }}>Last 7 Days</span>
         </div>
         

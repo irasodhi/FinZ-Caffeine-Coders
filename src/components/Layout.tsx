@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, PieChart, Target, Trophy, CreditCard, MessageSquare } from 'lucide-react';
+import { Home, PieChart, Target, Trophy, CreditCard, MessageSquare, TrendingUp } from 'lucide-react';
 import '../styles/dashboard.css';
 import { getFinanceScore } from '../services/transactionService';
 
@@ -12,11 +12,23 @@ interface LayoutProps {
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mounted, setMounted] = useState(false);
+  const [userName, setUserName] = useState('User');
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
     setMounted(true);
+    const savedUser = localStorage.getItem('finz_user');
+    if (savedUser) {
+      try {
+        const user = JSON.parse(savedUser);
+        if (user.fullName) {
+          setUserName(user.fullName.split(' ')[0]); // Use first name for sidebar
+        }
+      } catch (e) {
+        console.error("Failed to parse user data", e);
+      }
+    }
   }, []);
 
   // Determine active states
@@ -26,24 +38,18 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className={`dashboard ${mounted ? 'mounted' : ''}`}>
       {/* Background container globally applied */}
       <div className="bg-container">
-        <div className="grid-overlay"></div>
+        {/* ... */}
       </div>
 
       {/* Persistent Left Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-inner">
           <div className="sidebar-logo">
-            <div className="logo-icon">
-              <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
-                <rect width="26" height="26" rx="7" fill="#6c7bf7" />
-                <path d="M7 9h12M7 13h8M7 17h10" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="logo-text">FINZ</div>
+            {/* ... */}
           </div>
 
           <div className="profile-card">
-            <h3>Ambitious<br />Spender</h3>
+            <h3>{userName}<br />Explorer</h3>
             <div className="score-container">
               <svg viewBox="0 0 100 100" className="score-ring">
                 <circle cx="50" cy="50" r="44" className="score-bg" />
@@ -66,7 +72,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   <span className="nav-dot"></span> <Home size={14} style={{ marginRight: '4px' }} /> Home
                 </li>
                 <li className={`nav-item ${isActive('/expenses') ? 'active' : ''}`} onClick={() => navigate('/expenses')}>
-                  <span className="nav-dot"></span> <PieChart size={14} style={{ marginRight: '4px' }} /> Analytics
+                  <span className="nav-dot"></span> <PieChart size={14} style={{ marginRight: '4px' }} /> Expense Tracking
                 </li>
                 <li className={`nav-item ${isActive('/goals') ? 'active' : ''}`} onClick={() => navigate('/goals')}>
                   <span className="nav-dot"></span> <Target size={14} style={{ marginRight: '4px' }} /> Goals
@@ -90,8 +96,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <li className={`nav-item ${isActive('/pay') ? 'active' : ''}`} onClick={() => navigate('/pay')}>
                   <span className="nav-dot"></span> <CreditCard size={14} style={{ marginRight: '4px' }} /> Transfer <span className="nav-badge">Fast Pay</span>
                 </li>
-                <li className="nav-item">
-                  <span className="nav-dot"></span> Investing <span className="nav-badge green">+9%</span>
+                <li className={`nav-item ${isActive('/investing') ? 'active' : ''}`} onClick={() => navigate('/investing')}>
+                  <span className="nav-dot"></span> <TrendingUp size={14} style={{ marginRight: '4px' }} /> Investing <span className="nav-badge green">+9%</span>
                 </li>
               </ul>
             </div>

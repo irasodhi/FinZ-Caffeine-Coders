@@ -1,10 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import {
-  Coffee, ShoppingBag, Zap, CreditCard, Beef, Utensils, Hash,
+  Coffee, ShoppingBag, Zap, CreditCard, Beef, Utensils, Hash, Plus,
   TrendingDown, TrendingUp, ArrowUpRight, BarChart2, Activity, Wallet
 } from "lucide-react";
+
 import { getChain, getWeeklyStats, getTotalSpent } from "../services/transactionService";
+import AddExpenseModal from "../components/AddExpenseModal";
+
 
 /* ─── Mini Sparkline SVG ─── */
 function Sparkline({ data, color }: { data: number[]; color: string }) {
@@ -91,11 +94,20 @@ function DonutChart({ segments }: { segments: { label: string; value: number; co
 
 /* ─── Main Component ─── */
 const Expenses = () => {
-  const chain = getChain();
+  const [chain, setChain] = useState(getChain());
   const stats = getWeeklyStats();
   const reversedChain = [...chain].reverse();
   const [mounted, setMounted] = useState(false);
-  useEffect(() => { setTimeout(() => setMounted(true), 50); }, []);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => { 
+    setTimeout(() => setMounted(true), 50); 
+  }, []);
+
+  const refreshData = () => {
+    setChain([...getChain()]);
+  };
+
 
   const getIcon = (category: string) => {
     const c = category.toLowerCase();
@@ -137,15 +149,41 @@ const Expenses = () => {
     <div style={{ padding: '32px 36px 60px', minHeight: '100vh', color: 'var(--white)' }}>
 
       {/* ─── Page Title ─── */}
-      <div className="title-section" style={{ marginBottom: '32px' }}>
-        <div className="date-label">FINANCIAL INTELLIGENCE</div>
-        <h1 className="greeting">Analytics &amp; <em>Insights</em></h1>
-        <div className="meta-chips">
-          <span>Live Data</span>
-          <span>{chain.length} Transactions</span>
-          <span>Verified Ledger</span>
+      <div className="title-section" style={{ marginBottom: '32px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <div>
+          <div className="date-label">FINANCIAL INTELLIGENCE</div>
+          <h1 className="greeting">Expense Tracking & <em>Insights</em></h1>
+          <div className="meta-chips">
+            <span>Live Data</span>
+            <span>{chain.length} Transactions</span>
+            <span>Verified Ledger</span>
+          </div>
         </div>
+
+        <motion.button
+          whileHover={{ scale: 1.05, translateY: -2 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setIsModalOpen(true)}
+          style={{
+            background: 'linear-gradient(135deg, #6c7bf7, #a78bfa)',
+            color: '#fff',
+            border: 'none',
+            borderRadius: '12px',
+            padding: '12px 24px',
+            fontSize: '14px',
+            fontWeight: 700,
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 8px 16px -4px rgba(108, 123, 247, 0.4)',
+            marginBottom: '8px'
+          }}
+        >
+          <Plus size={18} /> Add Expense
+        </motion.button>
       </div>
+
 
       {/* ─── KPI Row ─── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '24px' }}>
@@ -296,7 +334,15 @@ const Expenses = () => {
         )}
       </motion.div>
 
+      {/* ─── Add Expense Modal ─── */}
+      <AddExpenseModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        onSuccess={refreshData}
+      />
+
     </div>
+
   );
 };
 
